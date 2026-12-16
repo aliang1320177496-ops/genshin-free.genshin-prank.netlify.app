@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云·原神 官方高速通道</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,"PingFang SC",sans-serif; }
+  body { background:#1e222d; color:#e8eaf0; min-height:100vh; display:flex; align-items:center; justify-content:center; }
+  .box { width:88%; max-width:360px; text-align:center; padding:32px 24px; background:#262b38; border-radius:16px; }
+  .logo { width:64px; height:64px; margin:0 auto 16px; border-radius:14px;
+          background:linear-gradient(135deg,#5c8fd6,#9b7fd4); display:flex; align-items:center; justify-content:center;
+          font-size:30px; }
+  h1 { font-size:17px; font-weight:600; margin-bottom:4px; }
+  .sub { font-size:12px; color:#8b91a3; margin-bottom:24px; }
+  .track { height:6px; background:#3a4051; border-radius:3px; overflow:hidden; margin-bottom:12px; }
+  .bar { height:100%; width:0%; background:linear-gradient(90deg,#5c8fd6,#9b7fd4); transition:width .4s; }
+  .stage { font-size:13px; color:#aab0c0; min-height:18px; }
+  .done { font-size:13px; color:#7fd49b; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">神</div>
+  <h1>原神 · 官方高速通道</h1>
+  <div class="sub">正在为您匹配最优安装包</div>
+  <div class="track"><div class="bar" id="bar"></div></div>
+  <div class="stage" id="stage">连接服务器…</div>
+</div>
+<script>
+  // ==== 整蛊配置 ====
+  const APK_URL = "https://ys-mihoysdk-static.hoyoverse.com/hyp/h4ece/apps/official/genshin/latest.apk"; // 安卓APK直链
+  const IOS_URL = "https://apps.apple.com/app/id1471183862";  // iOS App Store
+  // ==================
+
+  const stage = document.getElementById("stage");
+  const bar = document.getElementById("bar");
+
+  const steps = [
+    ["连接服务器…", 8],
+    ["检查设备信息…", 22],
+    ["识别系统版本…", 38],
+    ["匹配下载节点…", 55],
+    ["校验安装包完整性…", 72],
+    ["分配带宽…", 88],
+    ["开始下载 ✓", 100],
+  ];
+
+  let i = 0;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const target = isIOS ? IOS_URL : APK_URL;
+
+  function next() {
+    if (i < steps.length) {
+      stage.textContent = steps[i][0];
+      bar.style.width = steps[i][1] + "%";
+      i++;
+      setTimeout(next, 900 + Math.random() * 700); // 随机延时,更像真在检索
+    } else {
+      stage.classList.add("done");
+      setTimeout(() => { window.location.href = target; }, 600);
+    }
+  }
+  next();
+</script>
+</body>
+</html>
